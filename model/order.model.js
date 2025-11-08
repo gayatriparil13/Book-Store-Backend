@@ -1,0 +1,31 @@
+import mongoose from "mongoose";
+
+
+const orderSchema = new mongoose.Schema({
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        require: true,
+        ref: "User"
+
+    },
+    books: [{
+        type: mongoose.Schema.Types.ObjectId,
+        require: true,
+        ref: "Book",
+    }],
+    totalPrice: {
+        type: Number,
+        require: true,
+
+    },
+    status: {
+        type: String,
+        enum: ["placed", "shipped", "dilivered", "cancelled"],
+        default: "placed"
+    }
+})
+
+
+const Order = new mongoose.model('Order', orderSchema)
+
+export default Order;
